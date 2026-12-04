@@ -22,12 +22,12 @@ public interface WarehouseService {
     default void deleteWarehouse(int warehouseId) throws SQLException {
     }
 
-    default Warehouse getWarehouseById(int warehouseId) {
+    default Warehouse getWarehouseById(int warehouseId) throws SQLException {
         return null;
     }
 
     //Do not implement these methods in WarehouseServiceImplArraylist.java and WarehouseServiceImplJdbc.java class
-    default List<Warehouse> getWarehouseBySupplier(int supplierId) {
+    default List<Warehouse> getWarehouseBySupplier(int supplierId) throws SQLException {
         return null;
     }
 }
