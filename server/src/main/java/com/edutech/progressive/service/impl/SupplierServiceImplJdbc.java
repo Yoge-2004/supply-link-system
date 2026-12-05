@@ -5,10 +5,13 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
+import org.springframework.stereotype.Service;
+
 import com.edutech.progressive.dao.SupplierDAO;
 import com.edutech.progressive.entity.Supplier;
 import com.edutech.progressive.service.SupplierService;
 
+@Service("supplierServiceImplJdbc")
 public class SupplierServiceImplJdbc implements SupplierService {
     private SupplierDAO supplierDAO;
 

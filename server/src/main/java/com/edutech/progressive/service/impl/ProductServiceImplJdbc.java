@@ -4,10 +4,13 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.springframework.stereotype.Service;
+
 import com.edutech.progressive.dao.ProductDAO;
 import com.edutech.progressive.entity.Product;
 import com.edutech.progressive.service.ProductService;
 
+@Service
 public class ProductServiceImplJdbc implements ProductService {
 
   private ProductDAO productDAO;
@@ -39,6 +42,11 @@ public class ProductServiceImplJdbc implements ProductService {
     @Override
     public List<Product> getAllProducts() throws SQLException {
         return productDAO.getAllProducts();
+    }
+
+    @Override
+    public List<Product> getAllProductByWarehouse(int warehouseId) throws SQLException {
+        return productDAO.getAllProductByWarehouse(warehouseId);
     }
 
 }

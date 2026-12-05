@@ -8,9 +8,12 @@ import java.sql.ResultSet;
 import java.util.ArrayList;
 import java.util.List;
 
+import org.springframework.stereotype.Repository;
+
 import com.edutech.progressive.config.DatabaseConnectionManager;
 import com.edutech.progressive.entity.Product;
 
+@Repository
 public class ProductDAOImpl implements ProductDAO {
     @Override 
     public int addProduct(Product product) throws SQLException {
@@ -109,28 +112,24 @@ public class ProductDAOImpl implements ProductDAO {
     }
 
     @Override
-    public List<Product> getAllProductByWarehouse(int warehouseId) {
+    public List<Product> getAllProductByWarehouse(int warehouseId) throws SQLException {
         List<Product> products = new ArrayList<>();
-        try {
-            Connection connection = DatabaseConnectionManager.getConnection();
-            String queryString = "SELECT * FROM product WHERE warehouse_id = ?";
+        Connection connection = DatabaseConnectionManager.getConnection();
+        String queryString = "SELECT * FROM product WHERE warehouse_id = ?";
 
-            PreparedStatement pStatement = connection.prepareStatement(queryString);
-            pStatement.setInt(1, warehouseId);
+        PreparedStatement pStatement = connection.prepareStatement(queryString);
+        pStatement.setInt(1, warehouseId);
 
-            ResultSet rs = pStatement.executeQuery();
-            while (rs.next()) {
-                Product product = new Product();
-                product.setProductId(rs.getInt("product_id"));
-                product.setWarehouseId(rs.getInt("warehouse_id"));
-                product.setProductName(rs.getString("product_name"));
-                product.setProductDescription(rs.getString("product_description"));
-                product.setQuantity(rs.getInt("quantity"));
-                product.setPrice(rs.getLong("price"));
-                products.add(product);
-            }
-        } catch (SQLException e) {
-            e.printStackTrace();
+        ResultSet rs = pStatement.executeQuery();
+        while (rs.next()) {
+            Product product = new Product();
+            product.setProductId(rs.getInt("product_id"));
+            product.setWarehouseId(rs.getInt("warehouse_id"));
+            product.setProductName(rs.getString("product_name"));
+            product.setProductDescription(rs.getString("product_description"));
+            product.setQuantity(rs.getInt("quantity"));
+            product.setPrice(rs.getLong("price"));
+            products.add(product);
         }
         return products;
     }
