@@ -94,7 +94,7 @@ public class SupplierController {
         return ResponseEntity.status(HttpStatus.CREATED).body(supplierArrayListService.addSupplier(supplier));
     }
 
-    @GetMapping("/fromArrayList/sorted")
+    @GetMapping({"/fromArrayList/sorted", "/fromArrayList/all"})
     public ResponseEntity<List<Supplier>> getAllSuppliersSortedByNameFromArrayList() {
         return ResponseEntity.ok(supplierArrayListService.getAllSuppliersSortedByName());
     }

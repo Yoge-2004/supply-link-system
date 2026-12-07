@@ -4,9 +4,12 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 
+import org.springframework.stereotype.Service;
+
 import com.edutech.progressive.entity.Warehouse;
 import com.edutech.progressive.service.WarehouseService;
 
+@Service
 public class WarehouseServiceImplArraylist implements WarehouseService {
 
     private static List<Warehouse> warehouseList = new ArrayList<>();
@@ -25,9 +28,7 @@ public class WarehouseServiceImplArraylist implements WarehouseService {
     @Override
     public List<Warehouse> getWarehousesSortedByCapacity() {
         List<Warehouse> sortedWarehouseList = new ArrayList<>(warehouseList);
-        Comparator<Warehouse> capacityComparator = (w1, w2) -> Integer.compare(w1.getCapacity(), w2.getCapacity());
-
-        sortedWarehouseList.sort(capacityComparator);
+        sortedWarehouseList.sort(Comparator.comparing(Warehouse::getCapacity));
         return sortedWarehouseList;
     }
 

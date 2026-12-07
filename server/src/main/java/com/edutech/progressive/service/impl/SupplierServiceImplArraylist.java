@@ -26,10 +26,9 @@ public class SupplierServiceImplArraylist implements SupplierService {
     }
 
     @Override
-    public List<Supplier> getAllSuppliersSortedByName() {     
+    public List<Supplier> getAllSuppliersSortedByName() {
         List<Supplier> sortedSupplierList = new ArrayList<>(supplierList);
-        Comparator<Supplier> supplierName = (s1, s2) -> s1.getSupplierName().compareTo(s2.getSupplierName());
-        sortedSupplierList.sort(supplierName);
+        sortedSupplierList.sort(Comparator.comparing(Supplier::getSupplierName));
         return sortedSupplierList;
     }
 
