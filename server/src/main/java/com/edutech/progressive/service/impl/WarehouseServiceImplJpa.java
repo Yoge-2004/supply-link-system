@@ -1,14 +1,21 @@
 package com.edutech.progressive.service.impl;
 
 import com.edutech.progressive.entity.Warehouse;
+import com.edutech.progressive.repository.WarehouseRepository;
 import com.edutech.progressive.service.WarehouseService;
 import org.springframework.stereotype.Service;
 
 import java.sql.SQLException;
 import java.util.List;
 
-@Service
+@Service("warehouseServiceImplJpa")
 public class WarehouseServiceImplJpa implements WarehouseService {
+
+    private final WarehouseRepository warehouseRepository;
+
+    public WarehouseServiceImplJpa(WarehouseRepository warehouseRepository) {
+        this.warehouseRepository = warehouseRepository;
+    }
 
     @Override
     public List<Warehouse> getAllWarehouses() throws SQLException {

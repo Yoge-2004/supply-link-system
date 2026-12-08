@@ -25,7 +25,7 @@ public class SupplierController {
     private final SupplierServiceImplArraylist supplierArrayListService;
 
     public SupplierController(
-            @Qualifier("supplierServiceImplJdbc") SupplierService supplierService,
+            @Qualifier("supplierServiceImplJpa") SupplierService supplierService,
             SupplierServiceImplArraylist supplierArrayListService) {
         this.supplierService = supplierService;
         this.supplierArrayListService = supplierArrayListService;
