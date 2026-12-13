@@ -44,7 +44,11 @@ public class SupplierServiceImplJpa implements SupplierService {
     @Override
     @Transactional
     public void deleteSupplier(int supplierId) throws SQLException {
-        supplierRepository.deleteBySupplierId(supplierId);
+        // Warehouses (and their products) are removed through the cascades on Supplier.warehouses
+        // and Warehouse.products, all inside this single transaction
+        if (supplierRepository.existsById(supplierId)) {
+            supplierRepository.deleteById(supplierId);
+        }
     }
 
     @Override

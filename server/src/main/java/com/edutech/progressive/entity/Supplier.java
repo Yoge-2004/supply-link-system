@@ -1,9 +1,16 @@
 package com.edutech.progressive.entity;
 
+import java.util.ArrayList;
+import java.util.List;
+
+import javax.persistence.CascadeType;
 import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
+import javax.persistence.OneToMany;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 @Entity
 public class Supplier implements Comparable<Supplier> {
@@ -17,6 +24,10 @@ public class Supplier implements Comparable<Supplier> {
     private String username;
     private String password;
     private String role;
+
+    @JsonIgnore
+    @OneToMany(mappedBy = "supplier", cascade = CascadeType.REMOVE)
+    private List<Warehouse> warehouses = new ArrayList<>();
 
     public Supplier() {}
 
@@ -96,11 +107,16 @@ public class Supplier implements Comparable<Supplier> {
         this.role = role;
     }
 
+    public List<Warehouse> getWarehouses() {
+        return warehouses;
+    }
+
+    public void setWarehouses(List<Warehouse> warehouses) {
+        this.warehouses = warehouses;
+    }
+
     @Override
     public int compareTo(Supplier o) {
         return supplierName.compareTo(o.supplierName);
     }
-
-    
-    
 }

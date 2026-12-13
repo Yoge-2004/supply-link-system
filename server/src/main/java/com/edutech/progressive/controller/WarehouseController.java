@@ -23,7 +23,7 @@ public class WarehouseController {
 
     private final WarehouseService warehouseService;
 
-    public WarehouseController(@Qualifier("warehouseServiceImplJdbc") WarehouseService warehouseService) {
+    public WarehouseController(@Qualifier("warehouseServiceImplJpa") WarehouseService warehouseService) {
         this.warehouseService = warehouseService;
     }
 
