@@ -22,7 +22,7 @@ import java.util.List;
 public class ProductController {
     private final ProductService productService;
 
-    public ProductController(@Qualifier("productServiceImplJdbc") ProductService productService) {
+    public ProductController(@Qualifier("productServiceImplJpa") ProductService productService) {
         this.productService = productService;
     }
 

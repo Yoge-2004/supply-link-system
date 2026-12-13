@@ -8,7 +8,7 @@ import org.springframework.stereotype.Service;
 import java.sql.SQLException;
 import java.util.List;
 
-@Service
+@Service("productServiceImplJpa")
 public class ProductServiceImplJpa implements ProductService {
 
     private final ProductRepository productRepository;
@@ -19,29 +19,33 @@ public class ProductServiceImplJpa implements ProductService {
 
     @Override
     public List<Product> getAllProducts() throws SQLException {
-        return List.of();
+        return productRepository.findAll();
     }
 
     @Override
     public Product getProductById(int productId) throws SQLException {
-        return null;
+        return productRepository.findByProductId(productId);
     }
 
     @Override
     public int addProduct(Product product) throws SQLException {
-        return -1;
+        return productRepository.save(product).getProductId();
     }
 
     @Override
     public void updateProduct(Product product) throws SQLException {
+        productRepository.save(product);
     }
 
     @Override
     public void deleteProduct(int productId) throws SQLException {
+        if (productRepository.existsById(productId)) {
+            productRepository.deleteById(productId);
+        }
     }
 
     @Override
     public List<Product> getAllProductByWarehouse(int warehouseId) throws SQLException {
-        return List.of();
+        return productRepository.findAllByWarehouse_WarehouseId(warehouseId);
     }
 }
