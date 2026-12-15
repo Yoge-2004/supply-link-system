@@ -1,6 +1,7 @@
 package com.edutech.progressive.service.impl;
 
 import com.edutech.progressive.entity.Warehouse;
+import com.edutech.progressive.exception.NoWarehouseFoundForSupplierException;
 import com.edutech.progressive.repository.WarehouseRepository;
 import com.edutech.progressive.service.WarehouseService;
 import org.springframework.stereotype.Service;
@@ -57,6 +58,10 @@ public class WarehouseServiceImplJpa implements WarehouseService {
 
     @Override
     public List<Warehouse> getWarehouseBySupplier(int supplierId) throws SQLException {
-        return warehouseRepository.findAllBySupplier_SupplierId(supplierId);
+        List<Warehouse> warehouses = warehouseRepository.findAllBySupplier_SupplierId(supplierId);
+        if (warehouses.isEmpty()) {
+            throw new NoWarehouseFoundForSupplierException();
+        }
+        return warehouses;
     }
 }

@@ -1,6 +1,7 @@
 package com.edutech.progressive.service.impl;
 
 import com.edutech.progressive.entity.Supplier;
+import com.edutech.progressive.exception.SupplierAlreadyExistsException;
 import com.edutech.progressive.repository.SupplierRepository;
 import com.edutech.progressive.service.SupplierService;
 import org.springframework.stereotype.Service;
@@ -26,6 +27,9 @@ public class SupplierServiceImplJpa implements SupplierService {
 
     @Override
     public int addSupplier(Supplier supplier) throws SQLException {
+        if (supplier.getSupplierId() != 0 && supplierRepository.existsById(supplier.getSupplierId())) {
+            throw new SupplierAlreadyExistsException();
+        }
         return supplierRepository.save(supplier).getSupplierId();
     }
 
