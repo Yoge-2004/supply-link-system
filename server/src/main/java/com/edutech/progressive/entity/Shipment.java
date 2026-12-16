@@ -6,6 +6,8 @@ import javax.persistence.GenerationType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
+import javax.persistence.Temporal;
+import javax.persistence.TemporalType;
 import java.util.Date;
 
 @Entity
@@ -23,8 +25,12 @@ public class Shipment {
     @JoinColumn(name = "warehouse_id")
     private Warehouse warehouse;
 
+    @Temporal(TemporalType.TIMESTAMP)
     private Date shipmentDate;
+
+    @Temporal(TemporalType.TIMESTAMP)
     private Date expectedDeliveryDate;
+
     private String sourceLocation;
     private String destinationLocation;
     private String status;
