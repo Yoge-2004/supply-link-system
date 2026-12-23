@@ -11,7 +11,7 @@
         <div class="row justify-content-center">
             <div class="col-12 col-md-8 col-lg-5">
                 <h1 class="mb-4 text-center">Registration</h1>
-                <form id="registrationForm" onsubmit="event.preventDefault(); register();">
+                <form id="registrationForm">
                     <div class="mb-3">
                         <label for="registerName" class="form-label">Name</label>
                         <input type="text" class="form-control" id="registerName"
@@ -35,7 +35,7 @@
                                minlength="8" pattern="(?=.*[A-Z])(?=.*[0-9]).{8,}"
                                title="At least 8 characters, including an uppercase letter and a number" required>
                     </div>
-                    <button type="submit" class="btn btn-primary w-100">Register</button>
+                    <button type="button" class="btn btn-primary w-100" onclick="register()">Register</button>
                 </form>
                 <p class="mt-3 text-center">
                     Already have an account? <a href="login.html">Login</a>
