@@ -13,7 +13,6 @@
   ],
   "include": [
     "src/**/*.spec.ts",
-    "src/**/*.d.ts",
-    "../test/frontend_tests/day_22.spec.ts"
+    "src/**/*.d.ts"
   ]
 }

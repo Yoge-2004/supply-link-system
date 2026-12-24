@@ -1,8 +1,11 @@
-import { Product } from '../../client/src/app/supplylink/types/Product';
-import { Supplier } from '../../client/src/app/supplylink/types/Supplier';
-import { Warehouse } from '../../client/src/app/supplylink/types/Warehouse';
+import { Product } from '../app/supplylink/types/Product';
+import { Supplier } from '../app/supplylink/types/Supplier';
+import { Warehouse } from '../app/supplylink/types/Warehouse';
 
+
+// Using Jasmine for testing
 describe('Classes', () => {
+  
   describe('Supplier Class', () => {
     let supplier: Supplier;
     let spy: jasmine.Spy;
@@ -53,4 +56,5 @@ describe('Classes', () => {
       expect(spy).toHaveBeenCalledWith(jasmine.stringMatching(/quantity\s*:\s*100/));
     });
   });
+
 });
