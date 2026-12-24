@@ -19,8 +19,8 @@ getTestBed().initTestEnvironment(
   platformBrowserDynamicTesting(),
 );
 
-const appSpecs = require.context('./', true, /.spec.ts$/);
+const appSpecs = require.context('./', true, /\.spec\.ts$/);
 appSpecs.keys().forEach(appSpecs);
 
-const day22Specs = require.context('../../test/frontend_tests', false, /^./day_22.spec.ts$/);
+const day22Specs = require.context('../../test/frontend_tests', false, /^\.\/day_22\.spec\.ts$/);
 day22Specs.keys().forEach(day22Specs);
