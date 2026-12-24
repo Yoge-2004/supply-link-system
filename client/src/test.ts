@@ -1,4 +1,4 @@
-// This file is required by karma.conf.js and loads recursively all the .spec and framework files
+// This file is required by karma.conf.js and loads the Angular and external exercise specs.
 
 import 'zone.js/testing';
 import { getTestBed } from '@angular/core/testing';
@@ -14,13 +14,13 @@ declare const require: {
   };
 };
 
-// First, initialize the Angular testing environment.
 getTestBed().initTestEnvironment(
   BrowserDynamicTestingModule,
   platformBrowserDynamicTesting(),
 );
 
-// Then we find all the tests.
-const context = require.context('./', true, /\.spec\.ts$/);
-// And load the modules.
-context.keys().forEach(context);
+const appSpecs = require.context('./', true, /.spec.ts$/);
+appSpecs.keys().forEach(appSpecs);
+
+const day22Specs = require.context('../../test/frontend_tests', false, /^./day_22.spec.ts$/);
+day22Specs.keys().forEach(day22Specs);
