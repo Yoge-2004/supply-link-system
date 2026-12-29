@@ -1,0 +1,6 @@
+<section aria-label="Supplier list">
+  <p *ngFor="let supplier of supplierList">
+    {{ supplier.supplierName }} - {{ supplier.email }}
+  </p>
+  <p *ngIf="supplierList.length === 0">No suppliers available.</p>
+</section>
