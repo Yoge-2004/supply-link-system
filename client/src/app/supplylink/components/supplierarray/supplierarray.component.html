@@ -1,6 +1,10 @@
 <section aria-label="Supplier list">
   <p *ngFor="let supplier of supplierList">
-    {{ supplier.supplierName }} - {{ supplier.email }}
+    Supplier ID: {{ supplier.supplierId | currency:'INR':'symbol':'1.2-2' }} |
+    Name (uppercase): {{ supplier.supplierName | uppercase }} |
+    Email (lowercase): {{ supplier.email | lowercase }} |
+    Name (titlecase): {{ supplier.supplierName | titlecase }} |
+    Role (first 3 characters, uppercase): {{ supplier.role | slice:0:3 | uppercase }}
   </p>
   <p *ngIf="supplierList.length === 0">No suppliers available.</p>
 </section>
